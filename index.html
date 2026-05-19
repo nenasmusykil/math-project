@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Animal Husbandry: Broiler Growth Rate</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- MathJax for rendering mathematical formulas -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #059669, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-bold text-gray-900">
+                Calculus in Bioscience: <span class="gradient-text">Broiler Weight Optimization</span>
+            </h1>
+            <p class="mt-2 text-sm text-gray-600">Interactive derivative modeling for Malaysian Animal Husbandry (SFH) students.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex flex-col lg:flex-row gap-8">
+        
+        <!-- Left Column: Context & Formulas -->
+        <div class="w-full lg:w-1/3 flex flex-col gap-6">
+            
+            <!-- Context Card -->
+            <div class="bg-white rounded-2xl p-6 card-shadow border border-emerald-100">
+                <h2 class="text-xl font-semibold text-emerald-800 mb-3 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    The Bioscience Problem
+                </h2>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    In Malaysian commercial poultry farming (like Ayam Daging operations), broiler chickens are typically harvested between 35 to 42 days. Optimizing feed is crucial because feed accounts for ~70% of production costs.
+                </p>
+                <p class="text-sm text-gray-600 leading-relaxed mt-2">
+                    While the chicken gets heavier every day, its <strong>rate of weight gain</strong> (Average Daily Gain or ADG) eventually peaks and then declines. Knowing exactly when this growth rate slows down helps farmers decide the optimal harvest day to maximize profit and Feed Conversion Ratio (FCR).
+                </p>
+                <div class="mt-4 p-3 bg-emerald-50 rounded-lg text-xs text-emerald-700 border border-emerald-100">
+                    <strong>Data Source:</strong> Modeled using standard Cobb 500 Performance Objectives & Malaysian DVS (Department of Veterinary Services) broiler guidelines.
+                </div>
+            </div>
+
+            <!-- Math Formulas Card -->
+            <div class="bg-white rounded-2xl p-6 card-shadow border border-blue-100">
+                <h2 class="text-xl font-semibold text-blue-800 mb-4">Mathematical Model</h2>
+                
+                <div class="mb-4">
+                    <p class="text-sm text-gray-500 font-medium mb-1">1. Cumulative Weight Function (The Curve)</p>
+                    <p class="text-xs text-gray-400 mb-2">Calculates total weight \(W\) in grams on day \(x\).</p>
+                    <div class="bg-blue-50 p-3 rounded text-center overflow-x-auto">
+                        $$ f(x) = -0.06x^3 + 3.8x^2 + 20x + 40 $$
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-500 font-medium mb-1">2. Daily Weight Gain (The Derivative)</p>
+                    <p class="text-xs text-gray-400 mb-2">Calculates the <em>rate of change</em> (\(g/day\)). This is the slope of the tangent line!</p>
+                    <div class="bg-blue-50 p-3 rounded text-center overflow-x-auto">
+                        $$ f'(x) = -0.18x^2 + 7.6x + 20 $$
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Interactive Chart & Analysis -->
+        <div class="w-full lg:w-2/3 flex flex-col gap-6">
+            
+            <!-- Chart Container -->
+            <div class="bg-white rounded-2xl p-6 card-shadow flex-grow relative">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold text-gray-800">Growth Curve Analysis</h2>
+                    <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full animate-pulse">
+                        Click on the graph line!
+                    </span>
+                </div>
+                
+                <div class="relative h-80 w-full">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Dynamic Output Panel -->
+            <div id="analysisPanel" class="bg-white rounded-2xl p-6 card-shadow border-2 border-dashed border-gray-300 transition-all duration-300">
+                <div class="text-center text-gray-400 py-6" id="emptyState">
+                    <svg class="mx-auto h-12 w-12 text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                    </svg>
+                    <p class="font-medium text-lg">Awaiting Interaction</p>
+                    <p class="text-sm">Click anywhere on the blue growth curve above to calculate the derivative at that exact day.</p>
+                </div>
+
+                <div id="dataState" class="hidden flex-col gap-4">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">Age</p>
+                            <p class="text-2xl font-bold text-gray-800" id="valDay">0 <span class="text-sm font-normal">Days</span></p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="text-xs text-blue-500 uppercase tracking-wide">Total Weight \(f(x)\)</p>
+                            <p class="text-2xl font-bold text-blue-700" id="valWeight">0 <span class="text-sm font-normal">g</span></p>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-lg col-span-2">
+                            <p class="text-xs text-emerald-600 uppercase tracking-wide">Growth Rate \(f'(x)\) (Derivative)</p>
+                            <p class="text-2xl font-bold text-emerald-700" id="valRate">0 <span class="text-sm font-normal">g / day</span></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg">
+                        <h3 class="text-sm font-bold text-indigo-800 mb-1">Layman's Bioscience Explanation:</h3>
+                        <p class="text-sm text-indigo-900" id="valExplain"></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mathematical Functions
+            // f(x) = -0.06x^3 + 3.8x^2 + 20x + 40
+            const weightFunc = (x) => -0.06 * Math.pow(x, 3) + 3.8 * Math.pow(x, 2) + 20 * x + 40;
+            
+            // f'(x) = -0.18x^2 + 7.6x + 20
+            const derivativeFunc = (x) => -0.18 * Math.pow(x, 2) + 7.6 * x + 20;
+
+            // Generate Data Arrays (Day 0 to Day 42)
+            const days = Array.from({length: 43}, (_, i) => i);
+            const weights = days.map(day => weightFunc(day));
+            const rates = days.map(day => derivativeFunc(day));
+
+            // Setup Chart.js
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            let growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: days,
+                    datasets: [
+                        {
+                            label: 'Cumulative Weight f(x) [g]',
+                            data: weights,
+                            borderColor: '#3b82f6', // Blue
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 3,
+                            pointRadius: 0,
+                            pointHoverRadius: 8,
+                            pointHoverBackgroundColor: '#1d4ed8',
+                            fill: true,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Daily Growth Rate f\'(x) [g/day]',
+                            data: rates,
+                            borderColor: '#10b981', // Emerald
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false,
+                            yAxisID: 'y1'
+                        },
+                        {
+                            label: 'Tangent Line (Derivative at Click)',
+                            data: Array(43).fill(null),
+                            borderColor: '#f59e0b', // Amber
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            borderDash: [2, 2],
+                            fill: false,
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y.toFixed(1) + (context.datasetIndex === 0 ? ' g' : ' g/day');
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                boxWidth: 8
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Age (Days)',
+                                font: { weight: 'bold' }
+                            },
+                            grid: { display: false }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Total Weight (grams)',
+                                color: '#3b82f6',
+                                font: { weight: 'bold' }
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Growth Rate (grams/day)',
+                                color: '#10b981',
+                                font: { weight: 'bold' }
+                            },
+                            grid: {
+                                drawOnChartArea: false, // only want the grid lines for one axis to show up
+                            },
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    },
+                    onClick: (e, activeEls) => {
+                        if (activeEls.length > 0) {
+                            const dataIndex = activeEls[0].index;
+                            handleGraphClick(dataIndex);
+                        }
+                    }
+                }
+            });
+
+            // Handle Interaction logic
+            function handleGraphClick(dayX) {
+                const weight = weightFunc(dayX);
+                const rate = derivativeFunc(dayX);
+
+                // 1. Update Tangent Line on Chart
+                // y - y1 = m(x - x1) => y = m(x - x1) + y1
+                const tangentData = days.map(x => {
+                    // Only draw tangent line close to the point to make it look clean
+                    if (x >= dayX - 6 && x <= dayX + 6) {
+                        return rate * (x - dayX) + weight;
+                    }
+                    return null;
+                });
+
+                growthChart.data.datasets[2].data = tangentData;
+                growthChart.update('none'); // Update without full animation for snappiness
+
+                // 2. Update UI Panel
+                document.getElementById('emptyState').classList.add('hidden');
+                document.getElementById('dataState').classList.remove('hidden');
+                document.getElementById('dataState').classList.add('flex');
+
+                document.getElementById('valDay').innerHTML = `${dayX} <span class="text-sm font-normal">Days</span>`;
+                document.getElementById('valWeight').innerHTML = `${Math.round(weight)} <span class="text-sm font-normal">g</span>`;
+                document.getElementById('valRate').innerHTML = `<span class="${rate < 0 ? 'text-red-500' : ''}">${rate.toFixed(1)}</span> <span class="text-sm font-normal">g/day</span>`;
+
+                // 3. Generate Layman Bioscience Explanation
+                let explanation = "";
+                
+                if (dayX === 0) {
+                    explanation = `This is the day the Day-Old Chick (DOC) arrives. It weighs ${Math.round(weight)}g. At this moment, its starting metabolic engine is revving up, gearing to grow at ${rate.toFixed(1)}g per day.`;
+                } else if (dayX < 21) {
+                    explanation = `<strong>Acceleration Phase:</strong> At Day ${dayX}, the bird weighs ${Math.round(weight)}g. The positive derivative (${rate.toFixed(1)}g/day) indicates the bird's metabolism is highly efficient. Because the green curve is going <em>up</em>, the bird is putting on more weight today than it did yesterday! This is the most feed-efficient period.`;
+                } else if (dayX === 21) {
+                    explanation = `<strong>Peak Growth Rate (Inflection Point):</strong> Look at the green dotted line—it peaks right around here! At Day ${dayX}, the chicken is growing at its absolute maximum speed of ${rate.toFixed(1)}g/day. In calculus, this is where the second derivative \( f''(x) = 0 \).`;
+                } else if (dayX > 21 && dayX < 38) {
+                    explanation = `<strong>Deceleration Phase:</strong> The bird is now heavy at ${Math.round(weight)}g. While it is still growing rapidly (${rate.toFixed(1)}g/day), notice the green line is dropping. The derivative is decreasing. The chicken is gaining <em>less</em> weight today than it did yesterday. Feed conversion ratio (FCR) is starting to worsen.`;
+                } else {
+                    explanation = `<strong>Harvest Window:</strong> At Day ${dayX}, the weight is massive (${Math.round(weight)}g), but the daily growth rate has plummeted to ${rate.toFixed(1)}g/day. Keeping the bird longer means spending a lot of money on feed for very little weight gain. Mathematically and biologically, it is time to harvest!`;
+                }
+
+                document.getElementById('valExplain').innerHTML = explanation;
+                
+                // Add a small highlight animation to the panel
+                const panel = document.getElementById('analysisPanel');
+                panel.classList.remove('border-gray-300');
+                panel.classList.add('border-emerald-500', 'bg-emerald-50/30');
+                setTimeout(() => {
+                    panel.classList.remove('border-emerald-500', 'bg-emerald-50/30');
+                    panel.classList.add('border-gray-300');
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
